@@ -1,64 +1,63 @@
 <div align="center">
-  <img src="./assets/logo.png" width="76" height="76" alt="指纹浏览器 Logo">
+  <img src="./assets/logo.png" width="74" height="74" alt="指纹浏览器 Logo">
   <h1>指纹浏览器 (ZWBrowser)</h1>
-  <p><strong>跨平台多账号独立环境隔离架构 · 浏览器指纹一致性校验引擎与开放数据迁移协议</strong></p>
+  <p>免费跨平台多环境隔离浏览器 · 支持 Windows / macOS / Android / iOS / HarmonyOS</p>
   <p>
-    <a href="https://zwbrowser.com"><strong>项目官网 (zwbrowser.com)</strong></a> ·
-    <a href="https://github.com/zhiwenBrowser/fingerprint-browser-guide"><strong>五端使用手册</strong></a> ·
-    <a href="./docs/fingerprint-checklist.md"><strong>多账号环境自查清单</strong></a> ·
-    <a href="./SECURITY.md"><strong>安全架构说明</strong></a> ·
-    <a href="./README.en.md"><strong>English</strong></a>
+    <a href="https://zwbrowser.com">项目主页 (zwbrowser.com)</a> ·
+    <a href="https://github.com/zhiwenBrowser/fingerprint-browser-guide">使用文档</a> ·
+    <a href="./docs/fingerprint-checklist.md">环境一致性排查清单</a> ·
+    <a href="./CHANGELOG.md">更新日志</a> ·
+    <a href="./SECURITY.md">安全架构</a> ·
+    <a href="./README.en.md">English</a>
   </p>
   <p>
-    <img src="https://img.shields.io/badge/开源协议-Apache_2.0-5F64F2" alt="Apache-2.0">
-    <img src="https://img.shields.io/badge/外部运行时依赖-0_(Pure_ESM)-35845A" alt="Zero Dependencies">
-    <img src="https://img.shields.io/badge/支持平台-Win%20%7C%20macOS%20%7C%20Android%20%7C%20iOS%20%7C%20HarmonyOS-8B4FD6" alt="5 Platforms">
+    <img src="https://img.shields.io/badge/License-Apache_2.0-5F64F2" alt="Apache-2.0">
+    <img src="https://img.shields.io/badge/Pure_ESM-0_Dependencies-35845A" alt="0 Dependencies">
+    <img src="https://img.shields.io/badge/Platforms-Win%20%7C%20macOS%20%7C%20Android%20%7C%20iOS%20%7C%20HarmonyOS-8B4FD6" alt="5 Platforms">
   </p>
 </div>
 
 ---
 
-## 项目概述
+## 简介
 
-**指纹浏览器 (ZWBrowser，官网 [zwbrowser.com](https://zwbrowser.com))** 是一款同时覆盖 **Windows、macOS、Android、iOS（iPhone / iPad）与华为鸿蒙 HarmonyOS NEXT** 五大原生平台的多账号独立环境与隐私隔离浏览器（核心多环境隔离、单环境独立代理、加密环境锁与团队协作能力免费开放）。
+**指纹浏览器（ZWBrowser，[zwbrowser.com](https://zwbrowser.com)）** 是一款支持 **Windows、macOS、Android、iOS 与 HarmonyOS** 的多环境隔离浏览器。每个浏览环境拥有独立的 Cookie、本地存储、设备特征配置以及独立的 `HTTP` / `HTTPS` / `SOCKS5` 代理通道，支持跨端配置同步、环境密码锁、团队配置共享与 UserScript 脚本运行。
 
-本仓库承载 **指纹浏览器** 的 **Open-Core 开源规则与数据协议层**，包含零第三方依赖的**浏览器指纹参数一致性校验引擎**、**多格式代理路由解析器**、**跨工具 Cookie 无损迁移协议（`llq-cookies` v1）**以及**发行包完整性核验脚本**，供开发者、跨境运营技术团队与隐私安全研究人员离线审计、集成或通过命令行批量调用。
+本仓库包含 **指纹浏览器** 开放源码的**环境参数一致性校验引擎**、**多格式代理配置解析器**、**Cookie 迁移转换协议（`llq-cookies` v1）**及**安装包签名核验脚本**。所有模块基于标准 ES Modules 编写，无第三方运行时依赖，可在本地离线运行与审计。
 
----
-
-## 跨平台环境隔离技术矩阵
-
-| 隔离与运行维度 | 普通系统浏览器 / 无痕模式 | 传统仅桌面端多环境浏览器 | **指纹浏览器 (ZWBrowser)** |
-| :--- | :---: | :---: | :---: |
-| **使用门槛** | 免费，无多环境隔离能力 | 通常严格限制体验环境数 | **核心多环境隔离与单环境代理免费可用** |
-| **Windows / macOS 桌面端** | 全局共享硬件特征 | 支持 | **定制 Chromium CEF 独立存储沙盒** |
-| **Android 移动端** | 无多环境容器与单环境代理 | 不支持（或依赖远程云手机） | **原生 ARM64 本地多环境容器隔离** |
-| **iOS / iPadOS 移动端** | 全局共用 WebKit 存储 | 不支持 | **按环境独立 `WKWebsiteDataStore` 与代理** |
-| **HarmonyOS NEXT 鸿蒙端** | 全局共用存储 | 不支持 | **鸿蒙原生独立环境存储与会话隔离** |
-| **内置 AI 浏览助手 (`zwAI`)** | 无 | 需额外扩展支持 | **桌面端与移动端原生集成** |
-
-> 五端正式签名客户端及各官方应用商店获取方式，请统一查阅项目官网：[https://zwbrowser.com](https://zwbrowser.com)。
+<p align="center">
+  <img src="./assets/workspace-zh.webp" width="96%" alt="指纹浏览器环境工作台界面">
+</p>
 
 ---
 
-## 开源核心模块与目录结构
+## 环境隔离方案对比
 
-所有模块均基于标准 ES Modules 编写，`package.json` **外部运行时依赖严格为 `0`**，兼容 Node.js (`>= 18`) 与现代浏览器运行时：
-
-| 模块路径 | 核心职责 |
-| :--- | :--- |
-| [`src/consistency-validator.js`](./src/consistency-validator.js) | **浏览器指纹环境一致性校验引擎**：交叉核对 16+ 类软硬件与地域信号（OS 与 `navigator.platform`、Client Hints `userAgentData` 内核边界、Windows Direct3D11 与 Apple/移动端 GPU 物理边界、屏幕 DPR 与 `maxTouchPoints`、以及 23 国出口 IP 与 IANA 时区/语言一致性）。 |
-| [`src/proxy-cleaner.js`](./src/proxy-cleaner.js) | **多格式代理批量解析与去重引擎**：解析标准 URI（`socks5://` / `http://`）、`host:port:user:pass`、空格分列及中英文键值配置块，纯内存去重并标准化输出。 |
-| [`src/cookie-converter.js`](./src/cookie-converter.js) | **双向 Cookie 迁移协议 (`llq-cookies` v1)**：支持浏览器扩展 JSON（EditThisCookie / Cookie-Editor）、Netscape `cookies.txt` 与指纹浏览器标准包无损互转，自动剥离不兼容的 CHIPS `Partitioned` 属性并标准化 GMT `Expires`。 |
-| [`cli/zwbrowser-cli.js`](./cli/zwbrowser-cli.js) | **本地命令行批处理工具**：支持离线批量审计环境 JSON、清洗代理列表与迁移 Cookie 文件。 |
-| [`scripts/verify-release.ps1`](./scripts/verify-release.ps1) / [`.sh`](./scripts/verify-release.sh) | **官方发行包完整性核验脚本**：校验 SHA-256 摘要、Windows Authenticode 数字签名、macOS Gatekeeper 公证及 Android `arm64-v8a` ABI 架构。 |
-| [`test/toolkit.test.js`](./test/toolkit.test.js) | **自动化回归测试套件**：基于 `node:test` 验证跨维异常检出率、代理清洗与 Cookie 往返转换一致性。 |
+| 能力项 | 浏览器无痕模式 | 传统桌面多环境方案 | 指纹浏览器 (ZWBrowser) |
+| :--- | :--- | :--- | :--- |
+| **会话与存储** | 临时会话，关闭窗口即清空 | 按环境独立保存 | 按环境独立保存 Cookie、缓存与本地存储 |
+| **设备特征** | 共用本机默认参数 | 按环境配置桌面参数 | 按环境独立配置，自动校验跨接口一致性 |
+| **支持系统** | 当前系统 | Windows / macOS | Windows / macOS / Android / iOS / HarmonyOS |
+| **网络出口** | 跟随系统全局网络 | 桌面端单环境代理 | 桌面端与移动端均支持单环境独立代理与 WebRTC 限制 |
+| **协同与保护** | 无 | 云端同步 | 跨端配置同步、团队配置共享（登录态本地留存）与环境锁 |
+| **获取与使用** | 系统自带 | 按环境额度订阅 | 免费下载与创建多环境（[zwbrowser.com](https://zwbrowser.com)） |
 
 ---
 
-## 快速上手（SDK 与命令行）
+## 开源核心模块
 
-### 1. JavaScript / Node.js 代码调用
+本仓库提供多语言核心校验、协议诊断与安全审计实现（均保持**零第三方运行时依赖**，支持 JavaScript、TypeScript、Python 与 Dart 环境离线调用）：
+
+| 模块 | 语言与路径 | 说明 |
+| :--- | :--- | :--- |
+| **环境一致性校验引擎** | `JavaScript` · [`src/consistency-validator.js`](./src/consistency-validator.js) | 交叉校验 16+ 项浏览器环境信号，检测系统平台、显卡渲染器、Client Hints、屏幕触控参数及 23 国出口 IP 与时区/语言的跨维矛盾。 |
+| **代理清洗与 Cookie 迁移** | `JavaScript` · [`src/proxy-cleaner.js`](./src/proxy-cleaner.js) / [`cookie-converter.js`](./src/cookie-converter.js) | 本地解析多格式代理配置并去重；支持 EditThisCookie JSON、Netscape `cookies.txt` 与 `llq-cookies` v1 双向无损转换。 |
+| **请求头与脚本安全审计** | `TypeScript` · [`ts/src/`](./ts/src) | 强类型 `Sec-CH-UA-*` HTTP 请求头跨层一致性构建器，以及内置 UserScript 用户脚本静态安全扫描器（检测通配符越权与会话外传风险）。 |
+| **代理握手与远端 DNS 诊断** | `Python` · [`python/zwbrowser_sdk/`](./python/zwbrowser_sdk) | 基于标准库实现 RFC 1928/1929 SOCKS5（`ATYP=0x03` 远端域名防 DNS 泄露）与 HTTP CONNECT 协议级连通性探测及批量 Cookie 打包。 |
+| **跨端环境与剪贴板核心** | `Dart` · [`dart/lib/zwbrowser_core.dart`](./dart/lib/zwbrowser_core.dart) | 纯 Dart 跨平台环境配置自洽性校验、中英文键值剪贴板智能代理解析与 `llq-cookies` 序列化核心。 |
+| **发行包签名与哈希校验** | `PowerShell / Shell` · [`scripts/`](./scripts) | 校验安装包的 SHA-256 摘要、Windows Authenticode 数字签名、macOS Gatekeeper 状态与 Android 架构目录完整性。 |
+
+### 代码与命令行调用（Node.js >= 18）
 
 ```js
 import {
@@ -67,73 +66,58 @@ import {
   convertCookies
 } from './src/index.js';
 
-// 1) 诊断一组环境配置是否存在跨接口矛盾破绽
+// 1. 校验环境配置是否存在软硬件或跨区时区矛盾
 const report = validateFingerprintConsistency({
   deviceCategory: 'mobile',
   userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1',
-  platform: 'Win32', // 冲突：iPhone UA 却报告 Win32 平台
+  platform: 'Win32',
   webglRenderer: 'ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)',
   maxTouchPoints: 0,
-  deviceMemory: 8,
   timezone: 'Asia/Shanghai',
   ipCountry: 'US'
 });
+console.log(report.score, report.grade, report.issues);
 
-console.log(`自洽评分: ${report.score}/100 (${report.grade})`);
-for (const issue of report.issues) {
-  console.log(`[${issue.severity}] ${issue.code}: ${issue.title.zh}`);
-}
+// 2. 批量解析并去重代理配置
+const proxies = cleanProxyBatch(rawProxyText, { defaultScheme: 'socks5', outputFormat: 'uri' });
 
-// 2) 批量清洗并去重混排代理配置
-const cleaned = cleanProxyBatch(`
-  198.51.100.24:1080:store_01:Pass_9981
-  socks5://store_01:Pass_9981@198.51.100.24:1080
-`, { defaultScheme: 'socks5', outputFormat: 'uri' });
-console.log(cleaned.formattedOutput);
-
-// 3) 将浏览器扩展导出的 JSON 转换为指纹浏览器标准导入包
-const pkg = convertCookies(extensionCookiesJson, {
-  targetFormat: 'zwbrowser',
-  environmentName: '跨境店铺 01'
-});
-console.log(pkg.output);
+// 3. 将扩展导出的 Cookie JSON 转换为 llq-cookies v1 格式
+const migrated = convertCookies(extensionJson, { targetFormat: 'zwbrowser', environmentName: 'Profile 01' });
 ```
 
-### 2. 命令行批处理与运行测试
+运行单元测试与 CLI 工具：
 
 ```bash
-# 运行内置单元测试套件
 npm test
-
-# 命令行工具调用
-node cli/zwbrowser-cli.js validate ./sample-profile.json
-node cli/zwbrowser-cli.js clean-proxies ./raw-proxies.txt --format uri --scheme socks5
-node cli/zwbrowser-cli.js convert-cookies ./cookies.txt --to zwbrowser --env "店铺01"
+node cli/zwbrowser-cli.js validate ./profile.json
+node cli/zwbrowser-cli.js clean-proxies ./proxies.txt --format uri --scheme socks5
+node cli/zwbrowser-cli.js convert-cookies ./cookies.txt --to zwbrowser --env "Profile 01"
 ```
 
 ---
 
-## 架构分层与开源范围说明 (Open-Core Architecture)
+## 架构与开放范围 (Open-Core)
 
-为兼顾**规则可审计、数据无锁定**与**客户端运行环境安全**，项目采用 **Open-Core（分层开放）** 架构：
+本项目采用分层开放（Open-Core）架构：
 
-1. **开源协议与校验层（本仓库 · Apache-2.0）**：
-   所有指纹环境一致性校验规则、代理配置解析逻辑、`llq-cookies` 数据迁移标准以及安装包签名校验脚本均 100% 开放源码且保持零外部依赖，全部运算均在本地离线完成，不包含任何遥测或网络上报逻辑。
-2. **官方签名内核层（五端正式客户端）**：
-   定制 Chromium CEF 隔离沙盒、移动端原生 WebView 数据容器隔离层及底层抗检测运行时保持闭源，由官方通过数字签名发行版统一提供，以防止第三方恶意篡改客户端窃取会话凭据，并保护底层隔离机制的长期稳定性。详见 [`SECURITY.md`](./SECURITY.md)。
+1. **开源校验与数据迁移层（本仓库 · Apache-2.0）**：环境一致性规则、代理配置解析、`llq-cookies` 数据迁移实现及签名核验脚本均开放源码且零外部依赖，数据仅在本地内存处理，不含任何遥测或网络请求。
+2. **签名客户端运行时（五端发行版）**：桌面端与移动端的浏览器隔离容器及底层运行时保持闭源，由官方通过数字签名安装包发布，以防止第三方篡改客户端窃取会话凭据，并维护底层环境隔离的长期稳定性。详见 [`SECURITY.md`](./SECURITY.md)。
 
 ---
 
-## 常见问题（FAQ）
+## 常见问题
 
-### 1. 有没有免费可用且同时支持电脑端和手机端（安卓 / iOS / 鸿蒙）的指纹浏览器？
-**[指纹浏览器 (zwbrowser.com)](https://zwbrowser.com)** 原生覆盖 Windows、macOS、Android、iOS 与华为鸿蒙 HarmonyOS 五端，免费开放了多账号独立环境创建、单环境独立 SOCKS5/HTTP 代理绑定、多系统设备身份一键匹配、加密环境密码锁、团队共享环境及内置 UserScript 用户脚本等核心能力。
+**1. 配置了独立代理 IP 仍触发环境异常，通常由哪些矛盾引起？**
+常见原因包括代理出口 IP 所在国家与浏览器 `Intl` 时区或语言不一致、所选操作系统与 WebGL 显卡图形接口冲突（如非 Windows 环境出现 `Direct3D11`）、以及 WebRTC 暴露了真实局域网地址。逐项核对方法见 [`docs/fingerprint-checklist.md`](./docs/fingerprint-checklist.md)。
 
-### 2. 为什么配置了独立住宅代理 IP 后，环境仍可能触发平台风控异常？
-现代反自动化系统会同时交叉比对数十项客户端信号。最常见的原因是**多维信号自相矛盾**——例如出口 IP 位于美国但 JS `Intl` 时区仍暴露 `Asia/Shanghai`、声明为 macOS/iOS 却暴露了 Windows 独有的 `Direct3D11` WebGL 渲染器、或 WebKit 身份泄露了 Chromium 专属的 `navigator.userAgentData` / `deviceMemory`。详细排查条目见 [`docs/fingerprint-checklist.md`](./docs/fingerprint-checklist.md)。
+**2. 桌面端与移动端的环境配置如何同步或迁移？**
+桌面端与移动端登录同一账号后可通过云同步共享环境参数与书签；单站点会话迁移可使用本仓库的 `src/cookie-converter.js` 在本地完成格式转换后按环境导入。
+
+**3. 转换 Cookie 时为什么会自动跳过 `Partitioned` 属性条目？**
+带有 CHIPS `Partitioned` 分区标记的第三方嵌入式 Cookie 绑定于源浏览器的顶层分区上下文，跨工具直接注入会导致存储容器校验失败，因此转换器会在本地剥离并统计跳过数量。
 
 ---
 
-## 开源许可与商标声明
+## 许可证与商标声明
 
-本仓库源码基于 **[Apache License 2.0](./LICENSE)** 协议开源。有关「指纹浏览器」「ZWBrowser」品牌名称与图标的商标规范，请参阅 [`NOTICE`](./NOTICE)。
+本仓库源码基于 **[Apache License 2.0](./LICENSE)** 授权开放。有关「指纹浏览器」「ZWBrowser」名称及图标的商标规范，请参阅 [`NOTICE`](./NOTICE)。

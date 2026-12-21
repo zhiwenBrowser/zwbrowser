@@ -1,0 +1,17 @@
+name: 校验规则与功能建议 (Rule / Feature Proposal)
+description: 建议新增的浏览器环境一致性检测规则、代理格式或功能改进
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: background
+    attributes:
+      label: 场景或信号矛盾说明
+      description: 说明希望补充的环境信号规则（如特定 OS/GPU/Client Hints 组合）或数据迁移格式
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: 参考依据或示例数据（脱敏）
+      placeholder: "提供脱敏后的 User-Agent / 参数结构示例"

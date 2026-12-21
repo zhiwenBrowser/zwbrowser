@@ -23,17 +23,21 @@
 
 This repository hosts **ZWBrowser's Open-Core validation and data portability layer**: a zero-dependency ES Module suite for **auditing browser fingerprint coherence**, **normalizing multi-format proxy lists**, **converting cookies losslessly (`llq-cookies` v1)**, and **verifying official release signatures**.
 
+<p align="center">
+  <img src="./assets/workspace-en.webp" width="96%" alt="ZWBrowser Profile Workspace">
+</p>
+
 ---
 
-## Open-Source Core Modules
+## Open-Source Multi-Language Modules
 
-| Path | Responsibility |
-| :--- | :--- |
-| [`src/consistency-validator.js`](./src/consistency-validator.js) | Audits 16+ cross-signal rules: OS vs. `navigator.platform`, Client Hints (`userAgentData`) engine leaks, Direct3D11/Apple/Mobile WebGL GPU boundaries, touch/DPR coherence, and 23-country GeoIP vs. IANA timezone alignment. |
-| [`src/proxy-cleaner.js`](./src/proxy-cleaner.js) | Parses, validates, deduplicates, and formats `socks5://`, `http://`, `host:port:user:pass`, whitespace columns, and labeled blocks strictly in local memory. |
-| [`src/cookie-converter.js`](./src/cookie-converter.js) | Bidirectional lossless converter between EditThisCookie/Cookie-Editor JSON, Netscape `cookies.txt`, and ZWBrowser `llq-cookies` v1 packages. |
-| [`cli/zwbrowser-cli.js`](./cli/zwbrowser-cli.js) | Command-line interface for offline profile auditing, batch proxy cleaning, and cookie conversion. |
-| [`scripts/verify-release.ps1`](./scripts/verify-release.ps1) / [`.sh`](./scripts/verify-release.sh) | SHA-256 checksum, Windows Authenticode signature, macOS Gatekeeper, and Android `arm64-v8a` ABI verification utilities. |
+| Path | Language | Responsibility |
+| :--- | :--- | :--- |
+| [`src/`](./src) &amp; [`cli/`](./cli) | `JavaScript` | 16+ rule fingerprint consistency validator, batch proxy cleaner, `llq-cookies` v1 bidirectional converter, and CLI. |
+| [`ts/src/`](./ts/src) | `TypeScript` | `Sec-CH-UA-*` HTTP Client Hints coherence builder and UserScript static security auditor. |
+| [`python/zwbrowser_sdk/`](./python/zwbrowser_sdk) | `Python` | RFC 1928/1929 SOCKS5 (`ATYP=0x03` remote-DNS) / HTTP CONNECT tunnel preflight diagnostics and batch cookie packager. |
+| [`dart/lib/`](./dart/lib) | `Dart` | Pure Dart cross-platform environment spec validator and smart clipboard proxy parser across desktop &amp; mobile. |
+| [`scripts/`](./scripts) | `PowerShell / Shell` | SHA-256 checksum, Windows Authenticode, macOS Gatekeeper, and Android `arm64-v8a` ABI verifiers. |
 
 ---
 

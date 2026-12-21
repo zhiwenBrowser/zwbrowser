@@ -1,0 +1,32 @@
+name: 问题反馈 (Bug Report)
+description: 反馈开源校验/转换模块或客户端使用过程中的异常问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 涉及范围
+      options:
+        - 环境一致性校验引擎 (consistency-validator)
+        - 代理配置解析器 (proxy-cleaner)
+        - Cookie 迁移转换 (cookie-converter)
+        - 桌面端客户端 (Windows / macOS)
+        - 移动端客户端 (Android / iOS / HarmonyOS)
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 系统与版本信息
+      description: 例如 Windows 11 / HarmonyOS NEXT / Node.js v20.x，客户端版本 v1.2.6
+      placeholder: "Windows 11 · v1.2.6"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 问题描述与复现步骤
+      description: 请勿在公开 Issue 中粘贴真实的代理密码或业务账号敏感 Cookie
+    validations:
+      required: true

@@ -4,5 +4,9 @@ Thumbs.db
 *.log
 dist/
 coverage/
+__pycache__/
+*.py[cod]
+.dart_tool/
+build/
 .vscode/
 .idea/
