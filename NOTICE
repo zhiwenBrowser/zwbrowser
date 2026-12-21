@@ -1,0 +1,12 @@
+ZWBrowser (指纹浏览器) — Open-Core Engines & Environment Center
+Copyright 2026 ZWBrowser (https://zwbrowser.com). All rights reserved.
+
+This repository includes open-source fingerprint risk validation, leak detection,
+and data migration engines developed by the ZWBrowser team (https://zwbrowser.com).
+
+Trademark Notice (商标与品牌声明):
+Per Section 6 of the Apache License, Version 2.0, this license does NOT grant
+permission to use the trade names, trademarks, service marks, product names, or
+official logos of "ZWBrowser", "zwbrowser.com", "zwAI", or "指纹浏览器" to endorse,
+promote, or distribute modified or third-party software packages in a way that
+implies official endorsement or origin.

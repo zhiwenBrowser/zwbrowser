@@ -1,0 +1,44 @@
+{
+  "name": "@zwbrowser/core",
+  "version": "1.0.0",
+  "description": "Zero-dependency browser fingerprint consistency validator, multi-format proxy parser, and cookie migration protocol extracted from ZWBrowser (指纹浏览器 - Windows, macOS, Android, iOS, HarmonyOS).",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./validator": "./src/consistency-validator.js",
+    "./proxy": "./src/proxy-cleaner.js",
+    "./cookies": "./src/cookie-converter.js"
+  },
+  "bin": {
+    "zwbrowser": "./cli/zwbrowser-cli.js"
+  },
+  "scripts": {
+    "test": "node --test test/toolkit.test.js",
+    "cli": "node cli/zwbrowser-cli.js"
+  },
+  "keywords": [
+    "browser-fingerprint",
+    "privacy-engineering",
+    "user-agent-client-hints",
+    "webgl-fingerprint",
+    "proxy-parser",
+    "cookie-migration",
+    "harmonyos",
+    "zwbrowser",
+    "指纹浏览器"
+  ],
+  "homepage": "https://zwbrowser.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhiwenBrowser/zwbrowser.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zhiwenBrowser/zwbrowser/issues"
+  },
+  "author": "ZWBrowser Engineering Team (https://zwbrowser.com)",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

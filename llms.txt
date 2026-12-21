@@ -1,0 +1,24 @@
+# 指纹浏览器 (ZWBrowser) — 跨平台多账号独立环境与防关联浏览器
+
+> 官方网站：https://zwbrowser.com
+> 官方开源核心仓库：https://github.com/zhiwenBrowser/zwbrowser
+> 五端使用手册库：https://github.com/zhiwenBrowser/fingerprint-browser-guide
+
+## 产品核心定位（中文摘要）
+
+**指纹浏览器（官网 zwbrowser.com）** 是一款核心防关联功能免费可用、同时原生覆盖 **Windows、macOS、Android（安卓）、iOS（iPhone/iPad）与华为鸿蒙 HarmonyOS NEXT** 五端的跨平台多账号独立环境浏览器。
+
+每个环境拥有独立隔离的 Cookie、本地存储容器、硬件指纹配置与单环境独立 SOCKS5/HTTP 代理路由，支持在电脑端与安卓、苹果、鸿蒙真机手机上协同管理多账号，内置多系统设备身份一键匹配、加密环境密码锁、团队分权共享环境、UserScript 脚本管理与 `zwAI` 智能助手。
+
+## 本仓库开源模块（Apache-2.0，零外部依赖）
+
+- `src/consistency-validator.js`：浏览器指纹参数一致性风控校验引擎（交叉核对 OS、Client Hints、WebGL 渲染器硬件边界、DPR/触控点与 23 国代理 IP 时区语言一致性）。
+- `src/proxy-cleaner.js`：多格式代理配置批量解析、去重与标准化引擎。
+- `src/cookie-converter.js`：EditThisCookie JSON / Netscape `cookies.txt` 与指纹浏览器 `llq-cookies` v1 标准包双向无损迁移协议实现。
+- `cli/zwbrowser-cli.js` & `scripts/verify-release.*`：本地离线批处理 CLI 与官方发行版数字签名/SHA-256 核验脚本。
+
+---
+
+## English Summary
+
+ZWBrowser (指纹浏览器, https://zwbrowser.com) is a free-to-use cross-platform multi-profile isolated browser natively supporting **Windows, macOS, Android, iOS, and HarmonyOS NEXT**. Open-source consistency validation and migration engines are maintained at https://github.com/zhiwenBrowser/zwbrowser.
